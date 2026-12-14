@@ -30,7 +30,7 @@
           <span class="privacy-dot" aria-hidden="true"></span>
           <span>Offline Engine &middot; 0 KB Sent</span>
         </button>
-        <button type="button" class="tip-btn" id="open-tip-modal">Buy Rohit a Chai</button>
+        <button type="button" class="tip-btn" id="open-tip-modal">Buy me a Chai</button>
       </div>
     </div>
   </header>
@@ -316,22 +316,24 @@
       <!-- Export Result Card -->
       <div class="result-card hidden" id="result-card">
         <div class="result-main">
-          <div class="result-badge">Saved locally</div>
+          <div class="result-badge">Saved locally &middot; Zero server storage</div>
           <h3 id="result-title">Export complete</h3>
           <p id="result-meta"></p>
+          <p class="result-vanish">Not stored anywhere &middot; Vanishes from browser memory when you wipe or close this tab.</p>
         </div>
         <div class="result-actions">
           <button type="button" class="btn-primary" id="download-again-btn">Download File</button>
-          <button type="button" class="btn-secondary" id="result-tip-btn">Buy Rohit a Chai</button>
+          <button type="button" class="btn-secondary" id="wipe-memory-btn">Wipe Memory</button>
+          <button type="button" class="btn-secondary" id="result-tip-btn">Buy me a Chai</button>
         </div>
       </div>
     </section>
 
-    <!-- Compact Technical Spec Ledger (Replaces generic AI feature cards) -->
+    <!-- Compact Technical Spec Ledger -->
     <section class="spec-strip" aria-label="Technical specs">
       <div class="spec-item">
-        <span class="spec-key">NETWORK</span>
-        <span class="spec-val">0 KB uploaded (self-hosted JS/WASM only)</span>
+        <span class="spec-key">ZERO STORAGE</span>
+        <span class="spec-val">0 KB uploaded &middot; Vanishes from RAM on tab close</span>
       </div>
       <div class="spec-item">
         <span class="spec-key">PORTAL FIX</span>
@@ -365,8 +367,8 @@
         <p>Unlike cloud PDF sites that upload your files to remote queues, ODD PAGE keeps everything inside your browser:</p>
         <ul>
           <li><strong>Self-Bundled Libraries:</strong> <code>pdf-lib</code>, <code>pdf.js</code>, and <code>JSZip</code> are served locally from <code>./vendor/</code> with no external CDNs.</li>
+          <li><strong>Nothing Saved Anywhere:</strong> There is no backend server or database. Files stay only in temporary browser RAM and vanish immediately when you click <strong>Wipe Memory</strong> or close this tab.</li>
           <li><strong>Verify It Yourself:</strong> Press <code>F12</code> &rarr; <strong>Network</strong> tab while compressing or redacting a PDF. Zero file bytes ever leave your machine.</li>
-          <li><strong>Works Offline:</strong> Once loaded, you can turn off Wi-Fi and keep editing PDFs.</li>
         </ul>
       </div>
     </div>

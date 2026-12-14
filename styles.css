@@ -290,6 +290,12 @@ body {
   font-weight: 600;
 }
 
+.alert-banner.ok {
+  background: var(--ok-soft);
+  border-color: var(--ok-line);
+  color: var(--ok);
+}
+
 /* Print-Studio Sheet Dropzone with Crop Marks */
 .dropzone {
   position: relative;
@@ -881,6 +887,14 @@ body {
   font-size: 12.5px;
   color: var(--ok);
   margin-top: 3px;
+}
+
+.result-main .result-vanish {
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: #14532d;
+  margin-top: 5px;
 }
 
 .result-actions {

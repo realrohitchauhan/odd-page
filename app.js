@@ -154,6 +154,7 @@ const els = {
   resultTitle: document.getElementById('result-title'),
   resultMeta: document.getElementById('result-meta'),
   downloadAgainBtn: document.getElementById('download-again-btn'),
+  wipeMemoryBtn: document.getElementById('wipe-memory-btn'),
   resultTipBtn: document.getElementById('result-tip-btn'),
   privacyPill: document.getElementById('privacy-pill'),
   privacyModal: document.getElementById('privacy-modal'),
@@ -168,13 +169,15 @@ function formatBytes(bytes) {
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
 
-function showAlert(msg) {
+function showAlert(msg, isOk = false) {
   els.alertBanner.textContent = msg;
+  els.alertBanner.classList.toggle('ok', isOk);
   els.alertBanner.classList.remove('hidden');
 }
 
 function clearAlert() {
   els.alertBanner.textContent = '';
+  els.alertBanner.classList.remove('ok');
   els.alertBanner.classList.add('hidden');
 }
 
@@ -213,6 +216,43 @@ function showResult(title, metaText) {
 
 function hideResult() {
   els.resultCard.classList.add('hidden');
+}
+
+function wipeToolStore(toolKey) {
+  const store = state.byTool[toolKey];
+  if (!store) return;
+  if (store.docs) {
+    store.docs.forEach((doc) => {
+      doc.bytes = null;
+    });
+    store.docs.clear();
+  }
+  store.items.forEach((it) => {
+    it.bytes = null;
+    it.thumbUrl = '';
+  });
+  store.items = [];
+  if (store.selectedIds) store.selectedIds.clear();
+  if (toolKey === 'redact') {
+    store.activePage = 1;
+    store.boxesByPage.clear();
+    store.baseImageData = null;
+    if (els.redactCanvas) {
+      const ctx = els.redactCanvas.getContext('2d');
+      ctx?.clearRect(0, 0, els.redactCanvas.width, els.redactCanvas.height);
+      els.redactCanvas.width = 0;
+      els.redactCanvas.height = 0;
+    }
+  }
+}
+
+function wipeAllMemory() {
+  Object.keys(state.byTool).forEach(wipeToolStore);
+  if (state.lastExport?.url) {
+    URL.revokeObjectURL(state.lastExport.url);
+  }
+  state.lastExport = null;
+  els.fileInput.value = '';
 }
 
 function isPdfFile(file) {
@@ -1388,14 +1428,10 @@ function bindEvents() {
   els.dropzone.addEventListener('drop', (e) => handleFiles(e.dataTransfer.files));
 
   els.clearBtn.addEventListener('click', () => {
-    const store = state.byTool[state.activeTool];
-    store.items = [];
-    if (store.docs) store.docs.clear();
-    if (store.selectedIds) store.selectedIds.clear();
-    if (state.activeTool === 'redact') {
-      store.activePage = 1;
-      store.boxesByPage.clear();
-      store.baseImageData = null;
+    wipeToolStore(state.activeTool);
+    if (state.lastExport?.url) {
+      URL.revokeObjectURL(state.lastExport.url);
+      state.lastExport = null;
     }
     clearAlert();
     hideResult();
@@ -1544,6 +1580,13 @@ function bindEvents() {
     a.remove();
   });
 
+  els.wipeMemoryBtn.addEventListener('click', () => {
+    wipeAllMemory();
+    hideResult();
+    renderWorkspace();
+    showAlert('All temporary files and previews wiped from browser memory.', true);
+  });
+
   els.privacyPill.addEventListener('click', () => els.privacyModal.showModal());
   els.openTipModal.addEventListener('click', () => els.tipModal.showModal());
   els.resultTipBtn.addEventListener('click', () => els.tipModal.showModal());
@@ -1559,6 +1602,8 @@ function bindEvents() {
     });
   });
 }
+
+window.addEventListener('pagehide', wipeAllMemory);
 
 if ('serviceWorker' in navigator && /^https?:$/.test(window.location.protocol)) {
   window.addEventListener('load', () => {
