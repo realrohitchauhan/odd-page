@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ODD PAGE — Offline PDF Tools (Exact-KB Compress, True Redact &amp; Zero Uploads)</title>
-  <meta name="description" content="Merge, split, compress PDFs under exact KB limits (100KB/200KB), and permanently redact sensitive text locally in your browser. Zero uploads, zero paywalls." />
+  <title>ODD PAGE — Local PDF Workbench (Exact-KB Compress &amp; True Redact)</title>
+  <meta name="description" content="Merge, split, hit strict 100KB/200KB portal limits, and burn sensitive redactions into pixels locally in your browser. Zero uploads, zero accounts." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="ODD PAGE — Offline PDF Studio (Exact-KB Compress &amp; True Redact)" />
-  <meta property="og:description" content="Zero-upload offline PDF tools: compress under exact KB limits (100KB/200KB), pixel-burn redactions with metadata wipe, merge, split, and convert — 0 KB leaves your browser." />
+  <meta property="og:title" content="ODD PAGE — Local PDF Workbench" />
+  <meta property="og:description" content="Fix PDFs without uploading them. Exact-KB compression, pixel-flattened redaction, merge, split &amp; convert inside your browser." />
   <meta property="og:url" content="https://realrohitchauhan.github.io/odd-page/" />
-  <meta name="theme-color" content="#2563eb" />
+  <meta name="theme-color" content="#141413" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="stylesheet" href="./styles.css" />
@@ -18,60 +18,74 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="#top" class="brand" id="brand-home">
-        <img src="./icon.svg" alt="ODD PAGE logo" class="brand-icon" width="32" height="32" />
+        <img src="./icon.svg" alt="ODD PAGE mark" class="brand-icon" width="30" height="30" />
         <div class="brand-text">
           <span class="brand-name">ODD PAGE</span>
-          <span class="brand-tag">Local PDF Studio</span>
+          <span class="brand-tag">Local PDF Workbench</span>
         </div>
       </a>
 
       <div class="topbar-right">
         <button type="button" class="privacy-pill" id="privacy-pill" aria-haspopup="dialog">
           <span class="privacy-dot" aria-hidden="true"></span>
-          <span>100% Local &middot; 0 KB Uploaded</span>
+          <span>Offline Engine &middot; 0 KB Sent</span>
         </button>
-        <button type="button" class="tip-btn" id="open-tip-modal">Support / Tip Jar</button>
+        <button type="button" class="tip-btn" id="open-tip-modal">Buy Rohit a Chai</button>
       </div>
     </div>
   </header>
 
   <main class="container main-shell" id="top">
     <section class="hero">
-      <h1>PDF tools built for privacy, exact KB limits &amp; zero paywalls.</h1>
+      <div class="hero-kicker">BROWSER-ONLY UTILITY &middot; NO SIGNUP &middot; NO DAILY CAPS</div>
+      <h1>Fix PDFs without uploading them.</h1>
       <p class="hero-sub">
-        Everything runs inside your browser with zero server uploads: visual page organizing, exact-KB exam/visa compression,
-        and permanent pixel-flattened redaction that leaves zero hidden text behind.
+        Merge pages, hit strict 100 KB / 200 KB form limits, or permanently scrub sensitive numbers. Everything runs inside this tab.
       </p>
     </section>
 
     <nav class="tool-tabs" role="tablist" aria-label="PDF Tools">
       <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tool="merge" id="tab-merge">
+        <span class="tab-head-row">
+          <span class="tab-num">01</span>
+        </span>
         <span class="tab-title">Merge &amp; Organize</span>
         <span class="tab-desc">Reorder, rotate, mix PDF + images</span>
       </button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tool="split" id="tab-split">
+        <span class="tab-head-row">
+          <span class="tab-num">02</span>
+        </span>
         <span class="tab-title">Split &amp; Extract</span>
         <span class="tab-desc">Pick pages or ranges to export</span>
       </button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tool="compress" id="tab-compress">
         <span class="tab-head-row">
-          <span class="tab-title">Exact-KB Compress</span>
-          <span class="tab-badge">Unique</span>
+          <span class="tab-num">03</span>
+          <span class="tab-badge">Exam Limit</span>
         </span>
+        <span class="tab-title">Exact-KB Compress</span>
         <span class="tab-desc">Fit under 100KB, 200KB, or custom</span>
       </button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tool="redact" id="tab-redact">
         <span class="tab-head-row">
-          <span class="tab-title">True Redact &amp; Scrub</span>
-          <span class="tab-badge">Unique</span>
+          <span class="tab-num">04</span>
+          <span class="tab-badge">Pixel Burn</span>
         </span>
-        <span class="tab-desc">Burn pixels + wipe metadata</span>
+        <span class="tab-title">True Redact &amp; Scrub</span>
+        <span class="tab-desc">Flatten text + wipe metadata</span>
       </button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tool="img2pdf" id="tab-img2pdf">
+        <span class="tab-head-row">
+          <span class="tab-num">05</span>
+        </span>
         <span class="tab-title">Images &rarr; PDF</span>
         <span class="tab-desc">JPG, PNG, WebP into A4 / Fit PDF</span>
       </button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tool="pdf2img" id="tab-pdf2img">
+        <span class="tab-head-row">
+          <span class="tab-num">06</span>
+        </span>
         <span class="tab-title">PDF &rarr; Images</span>
         <span class="tab-desc">Export PNG / JPG as .zip</span>
       </button>
@@ -80,21 +94,19 @@
     <section class="workspace-card" aria-live="polite">
       <div class="alert-banner hidden" id="alert-banner" role="alert"></div>
 
-      <!-- Dropzone -->
+      <!-- Print-Studio Sheet Dropzone -->
       <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Drop files here or click to browse">
+        <span class="crop tl" aria-hidden="true"></span>
+        <span class="crop tr" aria-hidden="true"></span>
+        <span class="crop bl" aria-hidden="true"></span>
+        <span class="crop br" aria-hidden="true"></span>
+
         <input type="file" id="file-input" class="sr-only" />
-        <div class="dropzone-icon" aria-hidden="true">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-            <polyline points="14 2 14 8 20 8"/>
-            <path d="M12 18v-6"/>
-            <path d="m9 15 3-3 3 3"/>
-          </svg>
-        </div>
+        <div class="dropzone-code">LOCAL SHEET DROPZONE</div>
         <h2 class="dropzone-title" id="dropzone-title">Drop PDF or image files here</h2>
-        <p class="dropzone-hint" id="dropzone-hint">or click to browse from your device &middot; Unlimited files, processed offline</p>
+        <p class="dropzone-hint" id="dropzone-hint">Files stay in browser memory. Nothing is sent to a server.</p>
         <div class="dropzone-actions">
-          <span class="browse-pill">Choose Files</span>
+          <span class="browse-pill">Select Files from Device</span>
         </div>
       </div>
 
@@ -153,7 +165,7 @@
 
           <div id="compress-target-panel" class="compress-subpanel">
             <p class="control-tip">
-              Automatically finds the clearest readable quality that fits strictly below your KB limit.
+              Tests multiple DPI/quality combinations locally to hit the sharpest PDF strictly below your KB target.
             </p>
             <div class="quick-kb-row" role="group" aria-label="Quick KB limits">
               <button type="button" class="kb-chip active" data-kb="100" id="kb-100">Under 100 KB</button>
@@ -199,7 +211,7 @@
         <!-- 4. True Redact & Scrub Controls -->
         <div class="tool-controls hidden" id="controls-redact">
           <p class="control-tip">
-            Drag boxes over sensitive numbers, names, or IDs below. Export permanently flattens pages into pixels and strips metadata so <strong>no hidden text can be copied</strong>.
+            Drag boxes over sensitive numbers, names, or IDs below. Export permanently flattens pages into pixels and wipes metadata so <strong>no hidden text can be copied</strong>.
           </p>
           <div class="redact-toolbar">
             <div class="redact-nav">
@@ -278,7 +290,7 @@
           </div>
         </div>
 
-        <!-- Interactive Redact Stage (shown only in Redact mode) -->
+        <!-- Interactive Redact Stage -->
         <div class="redact-stage hidden" id="redact-stage">
           <div class="redact-canvas-frame">
             <canvas id="redact-canvas" aria-label="Draw black redaction boxes over sensitive areas"></canvas>
@@ -304,39 +316,39 @@
       <!-- Export Result Card -->
       <div class="result-card hidden" id="result-card">
         <div class="result-main">
-          <div class="result-badge">Ready on your device</div>
+          <div class="result-badge">Saved locally</div>
           <h3 id="result-title">Export complete</h3>
           <p id="result-meta"></p>
         </div>
         <div class="result-actions">
           <button type="button" class="btn-primary" id="download-again-btn">Download File</button>
-          <button type="button" class="btn-secondary" id="result-tip-btn">Buy me a chai</button>
+          <button type="button" class="btn-secondary" id="result-tip-btn">Buy Rohit a Chai</button>
         </div>
       </div>
     </section>
 
-    <!-- Differentiator Highlights -->
-    <section class="pillars" aria-label="Why ODD PAGE">
-      <article class="pillar">
-        <h3>Exact-KB Target Mode</h3>
-        <p>Stop guessing Low/Medium/High. Pick Under 100 KB or 200 KB for govt exams, visas, and job forms — binary search optimizes clarity automatically.</p>
-      </article>
-      <article class="pillar">
-        <h3>True Pixel Redaction</h3>
-        <p>Many free tools just draw rectangles on top of text. ODD PAGE burns boxes into pixels and strips metadata so Ctrl+C leaks nothing.</p>
-      </article>
-      <article class="pillar">
-        <h3>Zero Uploads &middot; Zero CDNs</h3>
-        <p>All JS/WASM engines are self-bundled inside this app. Open DevTools Network tab — 0 KB uploaded, works even without internet.</p>
-      </article>
+    <!-- Compact Technical Spec Ledger (Replaces generic AI feature cards) -->
+    <section class="spec-strip" aria-label="Technical specs">
+      <div class="spec-item">
+        <span class="spec-key">NETWORK</span>
+        <span class="spec-val">0 KB uploaded (self-hosted JS/WASM only)</span>
+      </div>
+      <div class="spec-item">
+        <span class="spec-key">PORTAL FIX</span>
+        <span class="spec-val">Binary-search target under 100 KB / 200 KB</span>
+      </div>
+      <div class="spec-item">
+        <span class="spec-key">REDACTION</span>
+        <span class="spec-val">Pixel burn + full metadata scrub</span>
+      </div>
     </section>
   </main>
 
   <footer class="footer">
     <div class="container footer-inner">
-      <p><strong>ODD PAGE</strong> &middot; Built by Rohit Chauhan &middot; Pure client-side PDF toolkit (<code>pdf-lib</code>, <code>pdf.js</code>, <code>JSZip</code>).</p>
+      <p><strong>ODD PAGE</strong> &middot; Made by Rohit Chauhan &middot; Open source local PDF utility.</p>
       <div class="footer-links">
-        <a href="https://github.com/realrohitchauhan" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/realrohitchauhan/odd-page" target="_blank" rel="noopener">Source on GitHub</a>
         <a href="https://realrohitchauhan.github.io/uiux-frontend-portfolio/" target="_blank" rel="noopener">Portfolio</a>
       </div>
     </div>
@@ -346,15 +358,15 @@
   <dialog class="modal" id="privacy-modal" aria-labelledby="privacy-modal-title">
     <div class="modal-card">
       <div class="modal-head">
-        <h2 id="privacy-modal-title">How Your Privacy Is Guaranteed</h2>
+        <h2 id="privacy-modal-title">Zero-Upload Architecture</h2>
         <button type="button" class="modal-close" data-close-modal="privacy-modal" aria-label="Close">&times;</button>
       </div>
       <div class="modal-body">
-        <p>Most online PDF sites upload your files to remote servers. ODD PAGE works completely differently:</p>
+        <p>Unlike cloud PDF sites that upload your files to remote queues, ODD PAGE keeps everything inside your browser:</p>
         <ul>
-          <li><strong>Local Memory Only:</strong> Every engine (<code>pdf-lib</code>, <code>pdf.js</code>, <code>JSZip</code>) is bundled locally inside this app.</li>
-          <li><strong>Zero External Calls:</strong> No analytics trackers, no CDN calls, and zero file uploads during processing.</li>
-          <li><strong>Verifiable:</strong> Press <code>F12</code> &rarr; <strong>Network</strong> tab while running any tool to confirm 0 KB uploaded.</li>
+          <li><strong>Self-Bundled Libraries:</strong> <code>pdf-lib</code>, <code>pdf.js</code>, and <code>JSZip</code> are served locally from <code>./vendor/</code> with no external CDNs.</li>
+          <li><strong>Verify It Yourself:</strong> Press <code>F12</code> &rarr; <strong>Network</strong> tab while compressing or redacting a PDF. Zero file bytes ever leave your machine.</li>
+          <li><strong>Works Offline:</strong> Once loaded, you can turn off Wi-Fi and keep editing PDFs.</li>
         </ul>
       </div>
     </div>
@@ -364,22 +376,21 @@
   <dialog class="modal" id="tip-modal" aria-labelledby="tip-modal-title">
     <div class="modal-card">
       <div class="modal-head">
-        <h2 id="tip-modal-title">Keep ODD PAGE Free Forever</h2>
+        <h2 id="tip-modal-title">Support ODD PAGE</h2>
         <button type="button" class="modal-close" data-close-modal="tip-modal" aria-label="Close">&times;</button>
       </div>
       <div class="modal-body">
-        <p>ODD PAGE has no subscriptions, no daily task limits, and no ads. If it saved you time or money today, you can support ongoing development with a voluntary tip:</p>
+        <p>No subscriptions, no daily caps, and no paywalls. If ODD PAGE saved you from an upload wall or portal rejection today, you can leave a small voluntary tip:</p>
         <div class="tip-options">
           <a class="tip-link" id="tip-intl-link" href="https://ko-fi.com/" target="_blank" rel="noopener">
             <strong>International Tip (Ko-fi / Card)</strong>
             <span>0% platform fee &middot; One-time voluntary support</span>
           </a>
-          <a class="tip-link" id="tip-upi-link" href="https://github.com/realrohitchauhan" target="_blank" rel="noopener">
-            <strong>UPI / Indian Support (GitHub / Razorpay)</strong>
-            <span>Zero-fee India support option</span>
+          <a class="tip-link" id="tip-upi-link" href="https://github.com/realrohitchauhan/odd-page" target="_blank" rel="noopener">
+            <strong>Star on GitHub / India Support</strong>
+            <span>Zero-cost support that helps others find ODD PAGE</span>
           </a>
         </div>
-        <p class="tip-note">Even sharing ODD PAGE with a classmate or teammate helps a ton!</p>
       </div>
     </div>
   </dialog>
