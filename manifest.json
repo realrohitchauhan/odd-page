@@ -1,0 +1,17 @@
+{
+  "name": "ODD PAGE — Offline PDF Studio",
+  "short_name": "ODD PAGE",
+  "description": "Zero-upload, offline PDF tools: Merge, Organize, Split, Exact-KB Compression, True Pixel Redaction & Metadata Wipe.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
