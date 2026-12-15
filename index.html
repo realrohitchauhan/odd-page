@@ -30,7 +30,6 @@
           <span class="privacy-dot" aria-hidden="true"></span>
           <span>Offline Engine &middot; 0 KB Sent</span>
         </button>
-        <button type="button" class="tip-btn" id="open-tip-modal">Buy me a Chai</button>
       </div>
     </div>
   </header>
@@ -319,12 +318,14 @@
           <div class="result-badge">Saved locally &middot; Zero server storage</div>
           <h3 id="result-title">Export complete</h3>
           <p id="result-meta"></p>
-          <p class="result-vanish">Not stored anywhere &middot; Vanishes from browser memory when you wipe or close this tab.</p>
+          <p class="result-vanish">
+            Not stored anywhere &middot; Vanishes from browser memory when you wipe or close this tab.
+            <span class="result-tip-inline">Saved you a paywall? <button type="button" class="tip-inline-btn" id="result-tip-btn">Buy me a Chai</button></span>
+          </p>
         </div>
         <div class="result-actions">
           <button type="button" class="btn-primary" id="download-again-btn">Download File</button>
           <button type="button" class="btn-secondary" id="wipe-memory-btn">Wipe Memory</button>
-          <button type="button" class="btn-secondary" id="result-tip-btn">Buy me a Chai</button>
         </div>
       </div>
     </section>
@@ -350,6 +351,7 @@
     <div class="container footer-inner">
       <p><strong>ODD PAGE</strong> &middot; Made by Rohit Chauhan &middot; Open source local PDF utility.</p>
       <div class="footer-links">
+        <button type="button" class="footer-tip-link" id="footer-tip-btn">Buy me a Chai</button>
         <a href="https://github.com/realrohitchauhan/odd-page" target="_blank" rel="noopener">Source on GitHub</a>
         <a href="https://realrohitchauhan.github.io/uiux-frontend-portfolio/" target="_blank" rel="noopener">Portfolio</a>
       </div>

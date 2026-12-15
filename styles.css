@@ -897,6 +897,33 @@ body {
   margin-top: 5px;
 }
 
+.result-tip-inline {
+  display: inline-block;
+  margin-left: 6px;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.tip-inline-btn,
+.footer-tip-link {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.tip-inline-btn:hover,
+.footer-tip-link:hover {
+  color: var(--accent);
+}
+
 .result-actions {
   display: flex;
   flex-wrap: wrap;

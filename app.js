@@ -158,7 +158,7 @@ const els = {
   resultTipBtn: document.getElementById('result-tip-btn'),
   privacyPill: document.getElementById('privacy-pill'),
   privacyModal: document.getElementById('privacy-modal'),
-  openTipModal: document.getElementById('open-tip-modal'),
+  footerTipBtn: document.getElementById('footer-tip-btn'),
   tipModal: document.getElementById('tip-modal'),
 };
 
@@ -1588,8 +1588,8 @@ function bindEvents() {
   });
 
   els.privacyPill.addEventListener('click', () => els.privacyModal.showModal());
-  els.openTipModal.addEventListener('click', () => els.tipModal.showModal());
-  els.resultTipBtn.addEventListener('click', () => els.tipModal.showModal());
+  els.footerTipBtn?.addEventListener('click', () => els.tipModal.showModal());
+  els.resultTipBtn?.addEventListener('click', () => els.tipModal.showModal());
 
   document.querySelectorAll('[data-close-modal]').forEach((btn) => {
     btn.addEventListener('click', () => {
