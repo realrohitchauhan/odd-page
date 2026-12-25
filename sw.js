@@ -1,4 +1,4 @@
-const CACHE_NAME = 'oddpage-v5';
+const CACHE_NAME = 'oddpage-v6';
 const ASSETS = [
   './',
   './index.html',

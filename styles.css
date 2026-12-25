@@ -27,8 +27,14 @@
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
-html,
+html {
+  height: 100%;
+}
+
 body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   background-color: var(--bg);
   background-image: radial-gradient(var(--line) 1px, transparent 1px);
@@ -159,6 +165,7 @@ body {
 
 /* Main */
 .main-shell {
+  flex: 1 0 auto;
   padding-top: 26px;
   padding-bottom: 48px;
 }
