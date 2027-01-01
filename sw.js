@@ -1,9 +1,10 @@
-const CACHE_NAME = 'oddpage-v6';
+const CACHE_NAME = 'oddpage-v8';
 const ASSETS = [
   './',
   './index.html',
   './styles.css',
   './app.js',
+  './theme.js',
   './icon.svg',
   './manifest.json',
   './vendor/pdf-lib.min.js',

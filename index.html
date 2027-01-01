@@ -13,6 +13,7 @@
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="stylesheet" href="./styles.css" />
+  <script src="./theme.js"></script>
 </head>
 <body>
   <header class="topbar">
@@ -26,6 +27,7 @@
       </a>
 
       <div class="topbar-right">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">Dark mode</button>
         <button type="button" class="privacy-pill" id="privacy-pill" aria-haspopup="dialog">
           <span class="privacy-dot" aria-hidden="true"></span>
           <span>Offline Engine &middot; 0 KB Sent</span>
@@ -163,6 +165,7 @@
           </div>
 
           <div id="compress-target-panel" class="compress-subpanel">
+            <p class="control-tip"><strong>Note:</strong> pages are saved as images, so text will no longer be selectable or searchable, and links will stop working.</p>
             <p class="control-tip">
               Tests multiple DPI/quality combinations locally to hit the sharpest PDF strictly below your KB target.
             </p>
@@ -186,6 +189,7 @@
           </div>
 
           <div id="compress-preset-panel" class="compress-subpanel hidden">
+            <p class="control-tip"><strong>Note:</strong> pages are saved as images, so text will no longer be selectable or searchable, and links will stop working.</p>
             <p class="control-tip">
               Re-renders pages locally at your chosen DPI and JPEG quality.
             </p>
@@ -209,6 +213,7 @@
 
         <!-- 4. True Redact & Scrub Controls -->
         <div class="tool-controls hidden" id="controls-redact">
+          <p class="control-tip">If you draw any redaction box, every page is saved as an image so hidden text cannot carry over.</p>
           <p class="control-tip">
             Drag boxes over sensitive numbers, names, or IDs below. Export permanently flattens pages into pixels and wipes metadata so <strong>no hidden text can be copied</strong>.
           </p>

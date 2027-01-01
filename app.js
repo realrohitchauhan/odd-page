@@ -1182,7 +1182,9 @@ async function runRedact() {
     totalBoxes += arr.length;
   });
 
-  const flattenAll = els.redactFlattenAll.checked;
+  // Copied pages can carry content from redacted pages (links, shared resources),
+  // so any redaction flattens every page.
+  const flattenAll = els.redactFlattenAll.checked || totalBoxes > 0;
   const stripMeta = els.redactStripMeta.checked;
 
   if (totalBoxes === 0 && !stripMeta) {
